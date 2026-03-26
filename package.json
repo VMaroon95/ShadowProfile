@@ -1,0 +1,19 @@
+{
+  "name": "shadowprofile-elite",
+  "version": "1.0.0",
+  "description": "Privacy-First Adversarial Audit Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && python3 -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "frontend": "cd frontend && npm run dev",
+    "install-deps": "cd backend && pip install -r requirements.txt && cd ../frontend && npm install",
+    "setup": "cd backend && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt && playwright install chromium && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": ["privacy", "audit", "adversarial", "spear-phishing", "osint"],
+  "author": "ShadowProfile Elite",
+  "license": "MIT"
+}

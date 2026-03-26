@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cyan: #00D4FF;
+  --danger: #FF3366;
+  --bg-primary: #0A0A0F;
+  --bg-secondary: #1A0A2E;
+  --bg-tertiary: #0A1A2F;
+}
+
+body {
+  background: var(--bg-primary);
+  color: #E6E1E5;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Animated gradient background */
+.bg-gradient-animated {
+  background: linear-gradient(135deg, #0A0A0F 0%, #1A0A2E 25%, #0A1A2F 50%, #0F0A1F 75%, #0A0A0F 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%,100% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+}
+
+/* Glass panels */
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.glass-accent {
+  background: rgba(0,212,255,0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0,212,255,0.15);
+}
+
+.glass-danger {
+  background: rgba(255,51,102,0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,51,102,0.15);
+}
+
+/* Glows */
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(0,212,255,0.15), 0 0 60px rgba(0,212,255,0.05);
+}
+
+.glow-red {
+  box-shadow: 0 0 30px rgba(255,51,102,0.15), 0 0 60px rgba(255,51,102,0.05);
+}
+
+.glow-green {
+  box-shadow: 0 0 30px rgba(74,222,128,0.15);
+}
+
+/* Pulse animation */
+@keyframes pulse-slow {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.animate-pulse-slow { animation: pulse-slow 3s ease-in-out infinite; }
+
+/* Scan line effect */
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.animate-scanline {
+  animation: scanline 2s linear infinite;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,212,255,0.1) 50%, transparent 100%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
